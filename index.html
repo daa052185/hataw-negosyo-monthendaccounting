@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Free, simplified monthly accounting report templates for small business owners preparing financial records for their CPA.">
+
+  <meta name="theme-color" content="#123E32">
+
+  <title>Hataw Negosyo | Month End Accounting Hustle</title>
+
+  <link rel="icon" type="image/svg+xml"
+        href="https://daa052185.github.io/hataw-negosyo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- OFFICIAL BRAND HEADER -->
+
+  <header class="header">
+    <div class="header-inner">
+
+      <a class="brand"
+         href="https://daa052185.github.io/hataw-negosyo/">
+
+        <img
+          class="brand-logo"
+          src="https://daa052185.github.io/hataw-negosyo/logo.svg"
+          alt="Official Hataw Negosyo Logo">
+
+        <div class="brand-text">
+          <strong>HATAW NEGOSYO</strong>
+          <span>AQUINO BUSINESS SOLUTIONS</span>
+        </div>
+
+      </a>
+
+      <a class="hub-link"
+         href="https://daa052185.github.io/hataw-negosyo/">
+        Business Tools Hub
+      </a>
+
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+    <div class="container">
+
+      <span class="eyebrow">FREE SMALL BUSINESS SOLUTIONS</span>
+
+      <h1>Month End<br>Accounting Hustle.</h1>
+
+      <p class="hero-tagline">
+        You run the business. We organize the numbers.
+      </p>
+
+      <p class="hero-description">
+        Prepare essential monthly accounting reports for your CPA
+        without accounting experience or expensive software.
+        Choose a template, enter your information and generate
+        a professional report.
+      </p>
+
+      <div class="hero-features">
+        <span>100% Free</span>
+        <span>No Registration</span>
+        <span>Made for Business Owners</span>
+      </div>
+
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- BUSINESS INFORMATION -->
+
+    <section class="panel business-panel">
+
+      <span class="eyebrow">STEP 01</span>
+      <h2>Your business information</h2>
+
+      <p class="muted">
+        Enter this once. It will appear on every report.
+      </p>
+
+      <div class="business-grid">
+
+        <label>
+          Business name
+          <input id="businessName"
+                 type="text"
+                 placeholder="Example: My Bakery LLC">
+        </label>
+
+        <label>
+          Reporting month
+          <input id="reportMonth" type="month">
+        </label>
+
+        <label>
+          Prepared by
+          <input id="preparedBy"
+                 type="text"
+                 placeholder="Your name">
+        </label>
+
+      </div>
+
+      <p id="saveStatus" class="save-status" role="status">
+        Information is saved in your browser.
+      </p>
+
+    </section>
+
+    <!-- TEMPLATE DIRECTORY -->
+
+    <section id="directory">
+
+      <div class="section-heading">
+        <span class="eyebrow">STEP 02</span>
+        <h2>Choose your accounting report</h2>
+
+        <p class="muted">
+          Complete only the reports that apply to your business.
+        </p>
+      </div>
+
+      <div class="search-area">
+        <input id="searchInput"
+               type="search"
+               aria-label="Search accounting templates"
+               placeholder="Search reports...">
+      </div>
+
+      <div id="templateGrid" class="template-grid"></div>
+
+      <section class="panel package-panel">
+
+        <h2>Finished preparing your reports?</h2>
+
+        <p>
+          Generate one consolidated document containing
+          your completed report information for your CPA.
+        </p>
+
+        <button id="printAll" class="primary">
+          Generate Monthly CPA Package
+        </button>
+
+      </section>
+
+    </section>
+
+    <!-- REPORT EDITOR -->
+
+    <section id="editor" hidden>
+
+      <button id="backButton" class="secondary back-button">
+        ← All Report Templates
+      </button>
+
+      <section class="panel">
+
+        <span class="eyebrow">STEP 03 — COMPLETE YOUR REPORT</span>
+
+        <h2 id="reportTitle"></h2>
+
+        <p id="accountingTitle" class="accounting-title"></p>
+
+        <div id="reportGuide" class="guide"></div>
+
+        <form id="reportForm">
+
+          <div id="formFields" class="form-grid"></div>
+
+          <div class="button-group">
+            <button id="submitRecord" type="submit" class="primary">
+              Add Record
+            </button>
+
+            <button id="cancelEdit"
+                    type="button"
+                    class="secondary"
+                    hidden>
+              Cancel Edit
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- ENTERED RECORDS -->
+
+      <section class="panel">
+
+        <div class="section-heading">
+          <h3>Report information</h3>
+          <p class="muted">Review your entries before generating the report.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="recordsTable"></table>
+        </div>
+
+        <div id="reportTotals" class="totals"></div>
+
+      </section>
+
+      <!-- SUPPORTING DOCUMENTS -->
+
+      <section class="panel">
+
+        <h3>Supporting documents and notes</h3>
+
+        <p class="muted">
+          List the original documents you will send to your CPA
+          together with this report.
+        </p>
+
+        <label>
+          Supporting document references
+
+          <textarea id="documentNotes"
+                    rows="3"
+                    placeholder="Example: November POS report, bank statement, vendor invoices..."></textarea>
+        </label>
+
+        <label>
+          Additional notes or questions for your CPA
+
+          <textarea id="cpaNotes"
+                    rows="4"
+                    placeholder="Explain anything unusual or anything you are unsure about."></textarea>
+        </label>
+
+        <label class="check-label">
+          <input id="noActivity" type="checkbox">
+          No applicable activity during this reporting month.
+        </label>
+
+      </section>
+
+      <!-- EXPORT OPTIONS -->
+
+      <section class="panel export-panel">
+
+        <span class="eyebrow">STEP 04 — GENERATE YOUR REPORT</span>
+
+        <h2>Ready to send to your CPA?</h2>
+
+        <p>
+          Generate a printable report or download
+          an Excel-compatible CSV file.
+        </p>
+
+        <div class="button-group">
+
+          <button id="printReport" class="primary">
+            Print / Save as PDF
+          </button>
+
+          <button id="downloadCSV" class="secondary">
+            Download CSV
+          </button>
+
+          <button id="clearReport" class="danger">
+            Clear This Report
+          </button>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <!-- NEVADA GUIDANCE -->
+
+    <section class="panel resources">
+
+      <span class="eyebrow">NEVADA SMALL BUSINESS RESOURCES</span>
+
+      <h2>Know where to find help.</h2>
+
+      <p>
+        Your CPA can determine which tax filings,
+        accounting adjustments and supporting documents
+        are required for your business.
+      </p>
+
+      <div class="resource-links">
+
+        <a href="https://tax.nv.gov/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Nevada Department of Taxation ↗
+        </a>
+
+        <a href="https://detr.nv.gov/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Nevada DETR ↗
+        </a>
+
+        <a href="https://www.irs.gov/businesses/small-businesses-self-employed"
+           target="_blank"
+           rel="noopener noreferrer">
+          IRS Small Business Resources ↗
+        </a>
+
+        <a href="https://www.nvsilverflume.gov/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Nevada SilverFlume ↗
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- DATA MANAGEMENT -->
+
+    <section class="panel">
+
+      <h3>Your data and privacy</h3>
+
+      <p class="muted">
+        Your report information is stored in this browser.
+        It is not synchronized across devices or encrypted
+        by this application. Download backups regularly.
+        Do not enter Social Security numbers, passwords
+        or full bank account numbers.
+      </p>
+
+      <div class="button-group">
+
+        <button id="backupData" class="secondary">
+          Download Data Backup
+        </button>
+
+        <button id="restoreData" class="secondary">
+          Restore Backup
+        </button>
+
+        <input id="restoreFile"
+               type="file"
+               accept=".json,application/json"
+               hidden>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <img
+      src="https://daa052185.github.io/hataw-negosyo/logo.svg"
+      alt="Official Hataw Negosyo Logo"
+      class="footer-logo">
+
+    <h3>HATAW NEGOSYO</h3>
+
+    <p>Free Business Tools. Real Business Impact.</p>
+
+    <p>One Platform. Endless Possibilities.</p>
+
+    <p>Aquino Business Solutions</p>
+
+    <small>
+      Owner-prepared accounting worksheets.
+      Not a substitute for professional accounting or tax services.
+    </small>
+
+    <small>Copyright 2026 Danilo Aquino | Aquino Business Solutions.</small>
+
+  </footer>
+
+  <!-- PRINTABLE REPORT -->
+
+  <section id="printArea"></section>
+
+</body>
+</html>
